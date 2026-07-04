@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>JN Publicidad · Portal de Procesos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg-body: #F5F5F5;
+  --bg-header: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-panel: #FAFAFA;
+  --bg-hover: #FFF0F0;
+  --primary: #CC0000;
+  --primary-light: #FFE6E6;
+  --primary-dark: #990000;
+  --accent: #CC0000;
+  --accent-light: #FFE6E6;
+  --text-main: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-muted: #888888;
+  --border-color: #E0E0E0;
+  --shadow: 0 8px 24px rgba(0,0,0,0.06);
+  --shadow-hover: 0 12px 36px rgba(0,0,0,0.10);
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 16px;
+}
+body { background: var(--bg-body); color: var(--text-main); font-family: var(--font-sans); min-height: 100vh; display: flex; flex-direction: column; }
+header { background: var(--bg-header); padding: 0 2.5rem; height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--primary); position: sticky; top: 0; z-index: 100; }
+.logo-brand { display: flex; align-items: baseline; gap: 6px; }
+.logo-name { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; color: var(--text-main); }
+.logo-name span { color: var(--primary); }
+.logo-sub { font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.3px; }
+.nav-tabs { display: flex; gap: 6px; background: var(--bg-body); padding: 4px; border-radius: 12px; }
+.nav-tab { font-family: var(--font-sans); font-size: 14px; font-weight: 600; padding: 8px 22px; border-radius: 10px; border: none; background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 0.2s; }
+.nav-tab:hover { color: var(--text-main); }
+.nav-tab.active { background: var(--bg-header); color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-bottom: 3px solid var(--primary); }
+.hero { background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%); padding: 2rem 2.5rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; }
+.hero-title { font-weight: 800; font-size: 32px; letter-spacing: -0.02em; color: var(--text-main); }
+.hero-title em { color: var(--primary); font-style: normal; }
+.hero-tagline { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+.main-wrapper { display: flex; flex: 1; padding: 2rem 2.5rem; gap: 2rem; max-width: 1440px; margin: 0 auto; width: 100%; }
+.sidebar { width: 260px; flex-shrink: 0; background: var(--bg-header); border-radius: var(--radius); padding: 1.25rem 0.75rem; box-shadow: var(--shadow); border: 1px solid var(--border-color); height: fit-content; position: sticky; top: 100px; }
+.process-group { display: block; }
+.sidebar-title { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); padding: 0 0.75rem 0.75rem 0.75rem; border-bottom: 1px solid var(--border-color); margin-bottom: 1rem; }
+.sidebar-sub { margin-bottom: 0.75rem; }
+.sidebar-sub-title { font-size: 13px; font-weight: 600; color: var(--text-secondary); padding: 6px 12px; cursor: default; }
+.sidebar-leaf-list { display: flex; flex-direction: column; gap: 2px; }
+.sidebar-leaf { font-size: 13px; color: var(--text-secondary); padding: 8px 12px 8px 28px; cursor: pointer; border-radius: 8px; transition: all 0.15s; font-weight: 500; }
+.sidebar-leaf:hover { color: var(--text-main); background: var(--bg-hover); }
+.sidebar-leaf.active { color: var(--primary); background: var(--primary-light); font-weight: 600; }
+.content-area { flex: 1; background: var(--bg-header); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--border-color); padding: 2rem; min-height: 500px; }
+.panel { display: none; flex-direction: column; gap: 1.75rem; animation: fadeIn 0.25s ease; }
+.panel.active { display: flex; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.intro-card { background: var(--bg-panel); border-radius: var(--radius); padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.25rem; border-left: 5px solid var(--primary); }
+.intro-icon { font-size: 2.4rem; opacity: 0.7; }
+.intro-card h2 { font-size: 20px; font-weight: 700; }
+.intro-card p { font-size: 14px; color: var(--text-secondary); margin-top: 2px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card-block { background: var(--bg-panel); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 1rem; transition: box-shadow 0.2s; }
+.card-block:hover { box-shadow: var(--shadow-hover); }
+.card-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--primary); }
+.card-text { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+.card-edit { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 4px 14px; background: var(--bg-header); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-secondary); cursor: pointer; transition: 0.15s; }
+.card-edit:hover { background: var(--primary); color: white; border-color: var(--primary); }
+.section-table { background: var(--bg-panel); border-radius: var(--radius); border: 1px solid var(--border-color); overflow: hidden; }
+.section-header { font-size: 15px; font-weight: 700; color: var(--text-main); padding: 1rem 1.5rem; background: var(--bg-header); border-bottom: 1px solid var(--border-color); }
+.section-body { padding: 1rem 1.5rem; overflow-x: auto; }
+.info-content { padding: 1rem 0; }
+.info-block { margin-bottom: 1.5rem; }
+.info-block h3 { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+.info-block p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.proc-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.proc-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--border-color); }
+.proc-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); vertical-align: middle; }
+.subsec-row { background: var(--bg-body); font-weight: 700; color: var(--text-main); }
+.doc-name { color: var(--text-main); font-weight: 500; }
+.file-status { font-family: var(--font-mono); font-size: 11px; padding: 3px 10px; border-radius: 6px; background: var(--bg-body); color: var(--text-muted); display: inline-block; }
+.file-status.has-files { background: var(--accent-light); color: var(--accent); }
+.file-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.file-item { display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: var(--bg-body); border-radius: 6px; font-size: 12px; font-family: var(--font-mono); color: var(--text-secondary); }
+.file-item .fname { color: var(--text-main); font-weight: 500; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-item .fsize { font-size: 10px; color: var(--text-muted); margin-left: 4px; }
+.file-item .factions { display: flex; gap: 4px; margin-left: auto; }
+.file-item .factions button { background: none; border: none; cursor: pointer; font-size: 14px; padding: 2px 6px; border-radius: 4px; transition: 0.15s; }
+.file-item .factions button:hover { background: var(--bg-hover); }
+.file-item .factions .view-btn { color: var(--primary); }
+.file-item .factions .del-btn { color: #CC0000; }
+.abtn { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-header); color: var(--text-secondary); cursor: pointer; transition: 0.15s; }
+.abtn.up:hover { background: var(--primary); border-color: var(--primary); color: white; }
+.abtn.dl:hover { background: var(--text-main); border-color: var(--text-main); color: white; }
+.abtn:disabled { opacity: 0.25; cursor: not-allowed; }
+.download-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border-radius: 10px; background: var(--primary); border: none; color: white; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.15s; margin-top: 1rem; }
+.download-btn:hover { background: var(--primary-dark); }
+footer { background: var(--bg-header); border-top: 2px solid var(--primary); padding: 1.25rem 2.5rem; display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-top: auto; }
+.footer-brand span { color: var(--primary); font-weight: 700; }
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.40); backdrop-filter:blur(3px); z-index:500; align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal { background: var(--bg-header); border-radius: 24px; padding: 2rem; width: 520px; max-width: 92vw; box-shadow: 0 24px 64px rgba(0,0,0,0.15); }
+.modal h2 { font-size: 20px; margin-bottom: 1.25rem; }
+.field textarea { width:100%; background:var(--bg-body); border:1px solid var(--border-color); color:var(--text-main); padding:14px; border-radius:12px; font-family:var(--font-sans); font-size:14px; resize:vertical; }
+.modal-actions { display:flex; gap:12px; justify-content:flex-end; margin-top:1.5rem; }
+.btn { padding:10px 20px; border-radius:10px; border:1px solid var(--border-color); background:transparent; color:var(--text-secondary); cursor:pointer; font-size:13px; font-weight:600; }
+.btn.primary { background:var(--primary); border-color:var(--primary); color:white; }
+.btn.primary:hover { background:var(--primary-dark); }
+.toast { position:fixed; bottom:24px; right:24px; background:var(--primary); padding:12px 24px; border-radius:12px; display:none; z-index:9999; font-size:14px; font-weight:600; color:white; box-shadow: 0 8px 24px rgba(204,0,0,0.3); }
+.toast.show { display:block; }
+.toast.error { background:#CC0000; box-shadow: 0 8px 24px rgba(204,0,0,0.3); }
+input[type="file"] { display:none; }
+.preview-modal-content { background: var(--bg-header); border-radius: 24px; width: 90vw; max-width: 800px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.20); max-height: 90vh; }
+.preview-header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+.preview-header span { font-weight: 700; }
+.preview-close { background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:24px; line-height:1; }
+.preview-body { padding: 2rem; background: var(--bg-body); min-height: 200px; overflow-y: auto; flex: 1; }
+.preview-footer { padding: 1rem 1.75rem; border-top: 1px solid var(--border-color); background: var(--bg-header); display: flex; justify-content: flex-end; flex-shrink: 0; }
+@media (max-width: 1024px) { .main-wrapper { flex-direction: column; padding: 1.25rem; } .sidebar { width: 100%; position: static; } .grid-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { header { flex-direction: column; height: auto; padding: 1rem; gap: 0.75rem; } .hero { flex-direction: column; text-align: center; padding: 1.5rem; } .grid-3 { grid-template-columns: 1fr; } .content-area { padding: 1rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-brand"><div class="logo-name"><span>JN</span> PUBLICIDAD</div><div class="logo-sub">Portal de Procesos Corporativos</div></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchProcess('vincular')">Vincular</button>
+    <button class="nav-tab" onclick="switchProcess('integrar')">Integrar</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div><div class="hero-title">Gestión de <em>Procesos</em></div><div class="hero-tagline">Recursos Humanos &amp; Inducción Organizacional</div></div>
+</div>
+
+<div class="main-wrapper">
+  <nav class="sidebar">
+    <div id="process-vincular" class="process-group" style="display:block;">
+      <div class="sidebar-title">Módulo Vincular</div>
+      <div class="sidebar-sub">
+        <div class="sidebar-sub-title">Inicio</div>
+        <div class="sidebar-leaf-list">
+          <div class="sidebar-leaf active" onclick="showSection('vincular','inicio','mvv', this)">Misión / Visión / Valores</div>
+        </div>
+      </div>
+      <div class="sidebar-sub">
+        <div class="sidebar-sub-title">Introducción</div>
+        <div class="sidebar-leaf-list">
+          <div class="sidebar-leaf" onclick="showSection('vincular','intro','oai', this)">Objetivo · Alcance · Importancia</div>
+          <div class="sidebar-leaf" onclick="showSection('vincular','intro','flujograma', this)">Flujograma</div>
+        </div>
+      </div>
+      <div class="sidebar-sub">
+        <div class="sidebar-sub-title">Desarrollo</div>
+        <div class="sidebar-leaf-list">
+          <div class="sidebar-leaf" onclick="showSection('vincular','desarrollo','politicas', this)">Políticas Organizacionales</div>
+          <div class="sidebar-leaf" onclick="showSection('vincular','desarrollo','historial', this)">Historial del Trabajador</div>
+        </div>
+      </div>
+      <div class="sidebar-sub">
+        <div class="sidebar-sub-title">Normatividad</div>
+        <div class="sidebar-leaf-list">
+          <div class="sidebar-leaf" onclick="showSection('vincular','norma','laboral', this)">Normatividad Laboral</div>
+        </div>
+      </div>
+    </div>
+    <div id="process-integrar" class="process-group" style="display:none;">
+      <div class="sidebar-title">Módulo Integrar</div>
+      <div class="sidebar-sub">
+        <div class="sidebar-sub-title">Inicio</div>
+        <div class="sidebar-leaf-list">
+          <div class="sidebar-leaf" onclick="showSection('integrar','inicio','intro', this)">Introducción</div>
+          <div class="sidebar-leaf" onclick="showSection('integrar','inicio','flujograma', this)">Flujograma</div>
+          <div class="sidebar-leaf" onclick="showSection('integrar','inicio','normatividad', this)">Normatividad</div>
+        </div>
+      </div>
+      <div class="sidebar-sub">
+        <div class="sidebar-sub-title">Desarrollo</div>
+        <div class="sidebar-leaf-list">
+          <div class="sidebar-leaf" onclick="showSection('integrar','desarrollo','general', this)">Plan de Inducción General</div>
+          <div class="sidebar-leaf" onclick="showSection('integrar','desarrollo','especifica', this)">Inducción Específica</div>
+          <div class="sidebar-leaf" onclick="showSection('integrar','desarrollo','anexos', this)">Anexos</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="content-area">
+    <!-- VINCULAR -->
+    <div id="panel-vincular-inicio-mvv" class="panel active">
+      <div class="intro-card"><div class="intro-icon">🏢</div><div><h2>Inicio – Misión / Visión / Valores</h2><p>Identidad y pilares organizacionales estratégicos.</p></div></div>
+      <div class="grid-3">
+        <div class="card-block"><div class="card-label">MISIÓN</div><div class="card-text" id="txt-mision">Somos una empresa líder en publicidad exterior e interior, reconocida por nuestra experiencia e infraestructura en instalaciones y montajes de alto impacto.</div><button class="card-edit" onclick="openEditModal('mision')">✏ Editar</button></div>
+        <div class="card-block"><div class="card-label">VISIÓN</div><div class="card-text" id="txt-vision">Ser reconocidos en el mercado colombiano como la empresa de publicidad más innovadora, confiable y eficiente en la producción e instalación de branding.</div><button class="card-edit" onclick="openEditModal('vision')">✏ Editar</button></div>
+        <div class="card-block"><div class="card-label">VALORES</div><div class="card-text" id="txt-valores">• Creatividad permanente.<br>• Compromiso y Calidad.<br>• Excelencia Colectiva.</div><button class="card-edit" onclick="openEditModal('valores')">✏ Editar</button></div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-intro-oai" class="panel">
+      <div class="intro-card"><div class="intro-icon">🎯</div><div><h2>Introducción – Objetivo · Alcance · Importancia</h2><p>Fundamentos técnicos del proceso de vinculación laboral.</p></div></div>
+      <div class="grid-3">
+        <div class="card-block"><div class="card-label">OBJETIVO</div><div class="card-text" id="txt-objetivo">Establecer directrices claras para formalizar la relación laboral, garantizando transparencia y legalidad.</div><button class="card-edit" onclick="openEditModal('objetivo')">✏ Editar</button></div>
+        <div class="card-block"><div class="card-label">ALCANCE</div><div class="card-text" id="txt-alcance">Aplica a todo el personal administrativo, operativo, técnico y de instalación contratado.</div><button class="card-edit" onclick="openEditModal('alcance')">✏ Editar</button></div>
+        <div class="card-block"><div class="card-label">IMPORTANCIA</div><div class="card-text" id="txt-importancia">Mitiga riesgos legales y asegura la correcta cobertura en seguridad social (ARL, EPS, AFP).</div><button class="card-edit" onclick="openEditModal('importancia')">✏ Editar</button></div>
+      </div>
+    </div>
+
+    <div id="panel-vincular-intro-flujograma" class="panel">
+      <div class="section-table"><div class="section-header">FLUJOGRAMA Y MATRIZ DETALLADA</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td>V-04</td><td class="doc-name">Flujograma y matriz detallada de vinculación</td><td><span id="st-V04" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V04')">📤 Subir</button><div id="files-V04" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <div id="panel-vincular-desarrollo-politicas" class="panel">
+      <div class="section-table"><div class="section-header">POLÍTICAS ORGANIZACIONALES</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td>V-05</td><td class="doc-name">Políticas organizacionales aplicadas a la contratación</td><td><span id="st-V05" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V05')">📤 Subir</button><div id="files-V05" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <div id="panel-vincular-desarrollo-historial" class="panel">
+      <div class="section-table"><div class="section-header">APERTURA DEL HISTORIAL DEL TRABAJADOR</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr class="subsec-row"><td colspan="4">1. Lista de Chequeo Documental</td></tr>
+          <tr><td>V-06</td><td class="doc-name">Lista de chequeo de documentos de ingreso requeridos</td><td><span id="st-V06" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V06')">📤 Subir</button><div id="files-V06" class="file-list"></div></td></tr>
+          <tr class="subsec-row"><td colspan="4">2. Manual para la Organización de Carpetas</td></tr>
+          <tr><td>V-07</td><td class="doc-name">Manual corporativo de organización y foliación de carpetas</td><td><span id="st-V07" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V07')">📤 Subir</button><div id="files-V07" class="file-list"></div></td></tr>
+          <tr class="subsec-row"><td colspan="4">3. Elección del Contrato y Formatos</td></tr>
+          <tr><td>V-08</td><td class="doc-name">Minuta de contrato individual de trabajo (según modalidad)</td><td><span id="st-V08" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V08')">📤 Subir</button><div id="files-V08" class="file-list"></div></td></tr>
+          <tr class="subsec-row"><td colspan="4">4. Gestión de Afiliaciones (ARL, EPS, AFP, CCF)</td></tr>
+          <tr><td>V-09</td><td class="doc-name">Formatos y comprobantes de radicación de afiliaciones completas</td><td><span id="st-V09" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V09')">📤 Subir</button><div id="files-V09" class="file-list"></div></td></tr>
+          <tr class="subsec-row"><td colspan="4">5. Gestión de Cuentas y Herramientas Organizacionales</td></tr>
+          <tr><td>V-10</td><td class="doc-name">Apertura de cuenta de nómina (Carta o formato bancario)</td><td><span id="st-V10" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V10')">📤 Subir</button><div id="files-V10" class="file-list"></div></td></tr>
+          <tr><td>V-11</td><td class="doc-name">Formato para la gestión, toma de fotografía y asignación de carnet</td><td><span id="st-V11" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V11')">📤 Subir</button><div id="files-V11" class="file-list"></div></td></tr>
+          <tr><td>V-12</td><td class="doc-name">Carta de entrega de dotación y elementos de protección personal</td><td><span id="st-V12" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V12')">📤 Subir</button><div id="files-V12" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <div id="panel-vincular-norma-laboral" class="panel">
+      <div class="intro-card"><div class="intro-icon">⚖️</div><div><h2>Normatividad Laboral Colombiana</h2><p>Documentos, cartillas y formatos aplicables.</p></div></div>
+      <div class="section-table"><div class="section-header">📌 VACACIONES</div><div class="section-body">
+        <p style="color:var(--text-secondary); margin-bottom:1rem; font-size:14px;">Vacaciones – cartilla y formatos</p>
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td>V-14</td><td class="doc-name">SOLICITUD_DE_VACACIONES</td><td><span id="st-V14" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V14')">📤 Subir</button><div id="files-V14" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+      <div class="section-table"><div class="section-header">👶 MATERNIDAD</div><div class="section-body">
+        <p style="color:var(--text-secondary); margin-bottom:1rem; font-size:14px;">Maternidad – cartilla y formatos</p>
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td>V-15</td><td class="doc-name">solicitud_licencia_maternidad</td><td><span id="st-V15" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V15')">📤 Subir</button><div id="files-V15" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+      <div class="section-table"><div class="section-header">🚫 ACOSO LABORAL</div><div class="section-body">
+        <p style="color:var(--text-secondary); margin-bottom:1rem; font-size:14px;">Acoso laboral – cartilla y formatos</p>
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td>V-16</td><td class="doc-name">Carta_acoso_laboral</td><td><span id="st-V16" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('V16')">📤 Subir</button><div id="files-V16" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <!-- INTEGRAR -->
+    <div id="panel-integrar-inicio-intro" class="panel">
+      <div class="intro-card"><div class="intro-icon">📖</div><div><h2>Introducción – Inducción General</h2><p>Conceptos clave sobre el proceso de integración organizacional.</p></div></div>
+      <div class="section-table"><div class="section-header">📌 INTRODUCCIÓN</div><div class="section-body">
+        <div class="info-content">
+          <div class="info-block"><h3>📌 ¿Qué es la inducción general? – Importancia para la organización</h3><p>La inducción general es el proceso mediante el cual se da la bienvenida a los nuevos colaboradores y se les brinda información sobre la empresa, su historia, misión, visión, valores, normas, políticas y procesos. Su importancia radica en que facilita la adaptación del trabajador, fortalece el sentido de pertenencia, mejora el desempeño y contribuye al cumplimiento de los objetivos organizacionales.</p></div>
+          <div class="info-block"><h3>🎯 Objetivo de la inducción general</h3><p>El objetivo de la inducción general es integrar al nuevo colaborador a la organización, proporcionándole la información necesaria para desempeñar sus funciones de manera segura, eficiente y acorde con la cultura, las políticas y los valores de la empresa.</p></div>
+          <div class="info-block"><h3>📋 Alcance</h3><p>La inducción general está dirigida a todo el personal que ingresa a la organización, incluyendo empleados, aprendices, practicantes y contratistas, antes de iniciar sus actividades laborales. Abarca la presentación de la empresa, las normas internas, el reglamento, las políticas, la seguridad y salud en el trabajo, y demás aspectos necesarios para una adecuada integración.</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div id="panel-integrar-inicio-flujograma" class="panel">
+      <div class="section-table"><div class="section-header">FLUJOGRAMA DE INTEGRACIÓN</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td>I-02</td><td class="doc-name">Flujograma y secuencia de inducción/entrenamiento</td><td><span id="st-I02" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I02')">📤 Subir</button><div id="files-I02" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <div id="panel-integrar-inicio-normatividad" class="panel">
+      <div class="intro-card"><div class="intro-icon">📋</div><div><h2>Normatividad – Integración</h2><p>Políticas y normograma del proceso de integración.</p></div></div>
+      <div class="section-table"><div class="section-header">📌 NORMATIVIDAD</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>DOCUMENTO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td class="doc-name"><strong>📄 Políticas</strong></td><td><span id="st-I03-POL" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I03-POL')">📤 Subir</button><div id="files-I03-POL" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>📄 Normograma</strong></td><td><span id="st-I03-NOR" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I03-NOR')">📤 Subir</button><div id="files-I03-NOR" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <div id="panel-integrar-desarrollo-general" class="panel">
+      <div class="intro-card"><div class="intro-icon">📋</div><div><h2>Plan de Inducción General</h2><p>Documentos clave del proceso de inducción.</p></div></div>
+      <div class="section-table"><div class="section-header">📌 DOCUMENTOS</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>DOCUMENTO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td class="doc-name"><strong>📄 Plan de Inducción – PDF</strong></td><td><span id="st-I04-PLAN" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I04-PLAN')">📤 Subir</button><div id="files-I04-PLAN" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>🎥 Video Corporativo</strong></td><td><span id="st-I04-VIDEO" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I04-VIDEO')">📤 Subir</button><div id="files-I04-VIDEO" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>📚 Material de Apoyo</strong></td><td><span id="st-I04-MATERIAL" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I04-MATERIAL')">📤 Subir</button><div id="files-I04-MATERIAL" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <div id="panel-integrar-desarrollo-especifica" class="panel">
+      <div class="section-table"><div class="section-header">INDUCCIÓN ESPECÍFICA</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>CÓDIGO</th><th>DOCUMENTO O REGISTRO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td>I-05</td><td class="doc-name">Manual de funciones y perfil de cargo específico</td><td><span id="st-I05" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I05')">📤 Subir</button><div id="files-I05" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+    <div id="panel-integrar-desarrollo-anexos" class="panel">
+      <div class="intro-card"><div class="intro-icon">📎</div><div><h2>Anexos – Evaluación y Control</h2><p>Formatos y documentos de seguimiento del proceso de inducción.</p></div></div>
+      <div class="section-table"><div class="section-header">📌 ANEXOS</div><div class="section-body">
+        <table class="proc-table"><thead><tr><th>DOCUMENTO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead><tbody>
+          <tr><td class="doc-name"><strong>📄 Evaluación de Conocimiento</strong></td><td><span id="st-I06-EVAL" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I06-EVAL')">📤 Subir</button><div id="files-I06-EVAL" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>📊 Encuesta de Satisfacción</strong></td><td><span id="st-I06-ENCUESTA" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I06-ENCUESTA')">📤 Subir</button><div id="files-I06-ENCUESTA" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>📋 Lista de Asistencia</strong></td><td><span id="st-I06-ASISTENCIA" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I06-ASISTENCIA')">📤 Subir</button><div id="files-I06-ASISTENCIA" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>📅 Cronograma</strong></td><td><span id="st-I06-CRONO" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I06-CRONO')">📤 Subir</button><div id="files-I06-CRONO" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>💰 Presupuesto</strong></td><td><span id="st-I06-PRESUP" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I06-PRESUP')">📤 Subir</button><div id="files-I06-PRESUP" class="file-list"></div></td></tr>
+          <tr><td class="doc-name"><strong>📄 Informe Final</strong></td><td><span id="st-I06-INF" class="file-status">Sin archivos</span></td><td><button class="abtn up" onclick="openMultiFileUploader('I06-INF')">📤 Subir</button><div id="files-I06-INF" class="file-list"></div></td></tr>
+        </tbody></table>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand"><span>JN</span> PUBLICIDAD</div>
+  <div>© 2026 Sistema de Control de Procesos Internos</div>
+</footer>
+
+<input type="file" id="global-file-picker" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.gif,.bmp,.webp,.txt,.rtf" multiple/>
+<div class="toast" id="toast-notif"><span id="toast-text"></span></div>
+
+<div class="modal-overlay" id="modal-editor">
+  <div class="modal">
+    <h2 id="modal-editor-title">Editar Bloque</h2>
+    <div class="field"><textarea id="modal-editor-input" rows="5"></textarea></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeEditModal()">Cancelar</button>
+      <button class="btn primary" onclick="saveEditModal()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-preview" onclick="if(event.target===this)closePreview()">
+  <div class="preview-modal-content">
+    <div class="preview-header"><span id="preview-title"></span><button class="preview-close" onclick="closePreview()">×</button></div>
+    <div class="preview-body" id="preview-body"></div>
+    <div class="preview-footer"><button class="download-btn" id="preview-download-btn" onclick="downloadCurrentFile()">⬇ Descargar archivo</button></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// SISTEMA DE GESTIÓN DE ARCHIVOS CON INDEXEDDB
+// ============================================================
+
+const DB_NAME = 'JNFilesDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'files';
+let db = null;
+let activeUploadCode = null;
+let activeTextType = null;
+let currentPreviewFile = null;
+
+// ============================================================
+// DOCUMENTOS PRECARGADOS CON ACENTOS Y CARACTERES ESPECIALES CORREGIDOS
+// ============================================================
+const PRECARGED_DOCUMENTS = {
+  'V04': { name: 'FLUJOGRAMA_VINCULACION.pdf', content: 'Flujograma del proceso de vinculación laboral - JN Publicidad\n\n1. Recepción de hoja de vida\n2. Entrevista inicial\n3. Pruebas técnicas\n4. Evaluación\n5. Oferta laboral\n6. Firma de contrato\n7. Inducción\n8. Inicio de labores' },
+  'V05': { name: 'POLITICAS_ORGANIZACIONALES.docx', content: 'POLÍTICAS ORGANIZACIONALES - JN PUBLICIDAD\n\n1. Política de Calidad y Excelencia en el Servicio\n2. Política de Seguridad y Salud en el Trabajo\n3. Política de Desarrollo del Talento Humano\n4. Política de Innovación y Creatividad\n5. Política de Sostenibilidad y Responsabilidad Social' },
+  'V06': { name: 'LISTA_CHEQUEO_DOCUMENTAL.pdf', content: 'LISTA DE CHEQUEO DE DOCUMENTOS DE INGRESO\n\n☐ Cédula de ciudadanía\n☐ Fotocopia de la cédula\n☐ Certificado de afiliación a EPS\n☐ Certificado de afiliación a ARL\n☐ Certificado de afiliación a AFP\n☐ Certificado de estudios\n☐ Certificado laboral\n☐ Libreta militar\n☐ Foto 3x4\n☐ Certificado de antecedentes' },
+  'V07': { name: 'MANUAL_CARPETAS.pdf', content: 'MANUAL PARA LA ORGANIZACIÓN DE CARPETAS\n\n1. CARPETA DEL TRABAJADOR\n   - Documentos de identidad\n   - Contratos y anexos\n   - Afiliaciones a seguridad social\n   - Certificados y títulos\n   - Evaluaciones de desempeño\n\n2. CARPETA DE NÓMINA\n   - Liquidaciones\n   - Comprobantes de pago\n   - Novedades\n\n3. CARPETA DE CAPACITACIÓN\n   - Certificados de formación\n   - Evaluaciones' },
+  'V08': { name: 'CONTRATO_INDIVIDUAL.pdf', content: 'MINUTA DE CONTRATO INDIVIDUAL DE TRABAJO\n\nEntre: JN Publicidad S.A.S.\nTrabajador: [NOMBRE DEL TRABAJADOR]\n\nOBJETO: Prestar servicios como [CARGO]\n\nDURACIÓN: [TIPO DE CONTRATO]\n\nREMUNERACIÓN: [SALARIO]\n\nJORNADA LABORAL: [HORARIO]\n\nFUNCIONES:\n[DESCRIPCIÓN DE FUNCIONES]\n\nFIRMAS:\n_________________________\nRepresentante Legal\n_________________________\nTrabajador' },
+  'V09': { name: 'AFILIACIONES_SEGURIDAD_SOCIAL.pdf', content: 'FORMATOS DE AFILIACIONES A SEGURIDAD SOCIAL\n\n1. ARL - Administradora de Riesgos Laborales\n   - Formato de afiliación ARL\n   - Anexo de actividades económicas\n\n2. EPS - Entidad Promotora de Salud\n   - Formato de afiliación EPS\n   - Declaración de núcleo familiar\n\n3. AFP - Administradora de Fondos de Pensiones\n   - Formato de afiliación AFP\n   - Selección de fondo de pensiones\n\n4. CCF - Caja de Compensación Familiar\n   - Formato de afiliación CCF' },
+  'V10': { name: 'APERTURA_CUENTA_NOMINA.pdf', content: 'CARTA DE APERTURA DE CUENTA DE NÓMINA\n\nBanco: [NOMBRE DEL BANCO]\n\nEstimados señores:\n\nPor medio de la presente, autorizo la apertura de una cuenta de nómina a nombre de:\n\nNombres: [NOMBRES]\nApellidos: [APELLIDOS]\nCédula: [NÚMERO]\n\nTipo de cuenta: Cuenta de ahorros\n\nAtentamente,\n\n_________________________\nFirma del trabajador' },
+  'V11': { name: 'FORMATO_CARNET.pdf', content: 'FORMATO PARA GESTIÓN DE CARNET\n\nDATOS DEL COLABORADOR\n\nNombres: _________________________\nApellidos: _________________________\nCédula: _________________________\nCargo: _________________________\nÁrea: _________________________\nFecha de ingreso: _________________________\n\nFOTO: [Espacio para fotografía]\n\nFIRMA DEL COLABORADOR: _________________________' },
+  'V12': { name: 'ENTREGA_DOTACION_EPP.docx', content: 'CARTA DE ENTREGA DE DOTACIÓN Y ELEMENTOS DE PROTECCIÓN PERSONAL\n\nA: [NOMBRE DEL COLABORADOR]\n\nSe hace entrega de los siguientes elementos de dotación y protección personal:\n\nDOTACIÓN:\n☐ 2 Camisas\n☐ 2 Pantalones\n☐ 1 Par de zapatos\n☐ 1 Chaqueta\n\nEPP:\n☐ Casco de seguridad\n☐ Guantes de trabajo\n☐ Gafas de seguridad\n☐ Tapones auditivos\n☐ Arnés de seguridad\n\nFecha de entrega: _________________________\n\n_________________________\nResponsable de dotación\n\n_________________________\nFirma del colaborador' },
+  'V14': { name: 'SOLICITUD_VACACIONES.pdf', content: 'SOLICITUD DE VACACIONES\n\nA: JN Publicidad S.A.S.\n\nYo, [NOMBRES Y APELLIDOS], identificado con cédula de ciudadanía No. [NÚMERO], me permito solicitar el disfrute de mis vacaciones correspondientes al periodo comprendido entre [FECHA_INICIO] y [FECHA_FIN].\n\nDías solicitados: [NÚMERO] días\nFecha de inicio: [FECHA]\nFecha de regreso: [FECHA]\n\nAtentamente,\n\n_________________________\nFirma del trabajador' },
+  'V15': { name: 'LICENCIA_MATERNIDAD.pdf', content: 'SOLICITUD DE LICENCIA DE MATERNIDAD\n\nA: JN Publicidad S.A.S.\n\nYo, [NOMBRES Y APELLIDOS], identificada con cédula de ciudadanía No. [NÚMERO], me permito solicitar el reconocimiento de la licencia de maternidad a partir del [FECHA_INICIO].\n\nAdjunto:\n- Certificado de nacimiento del hijo/a\n- Orden médica de incapacidad preparto\n\nAtentamente,\n\n_________________________\nFirma de la trabajadora' },
+  'V16': { name: 'CARTA_ACOSO_LABORAL.pdf', content: 'CARTA DE ACOSO LABORAL\n\nA: Comité de Convivencia Laboral\nJN Publicidad S.A.S.\n\nYo, [NOMBRES Y APELLIDOS], identificado con cédula de ciudadanía No. [NÚMERO], me permito presentar formal denuncia por presunto acoso laboral.\n\nHechos:\n[DESCRIPCIÓN DE LOS HECHOS]\n\nTestigos:\n[LISTA DE TESTIGOS]\n\nSolicito se adelanten las investigaciones correspondientes.\n\n_________________________\nFirma del denunciante' },
+  'I02': { name: 'FLUJOGRAMA_INTEGRACION.pdf', content: 'FLUJOGRAMA DEL PROCESO DE INTEGRACIÓN\n\n1. Bienvenida al colaborador\n2. Presentación de la empresa\n3. Inducción general\n4. Inducción específica\n5. Evaluación del periodo de prueba\n6. Seguimiento y retroalimentación\n7. Integración completa al equipo' },
+  'I03-POL': { name: 'POLITICAS_INTEGRACION.pdf', content: 'POLÍTICAS DEL PROCESO DE INTEGRACIÓN\n\n1. Política de Bienvenida\n2. Política de Inducción\n3. Política de Evaluación de Desempeño\n4. Política de Capacitación Continua\n5. Política de Retención del Talento' },
+  'I03-NOR': { name: 'NORMOGRAMA_INTEGRACION.pdf', content: 'NORMOGRAMA DEL PROCESO DE INTEGRACIÓN\n\nNORMAS APLICABLES:\n\n1. Código Sustantivo del Trabajo\n2. Ley 1010 de 2006 - Acoso Laboral\n3. Ley 1821 de 2017 - Licencia de Paternidad\n4. Decreto 1072 de 2015 - SST\n5. Resolución 0312 de 2019 - SST' },
+  'I04-PLAN': { name: 'PLAN_INDUCCION_GENERAL.pdf', content: 'PLAN DE INDUCCIÓN GENERAL\n\nOBJETIVO: Integrar al colaborador a la cultura organizacional.\n\nCONTENIDO:\n\n1. Historia de la empresa\n2. Misión, Visión y Valores\n3. Organigrama\n4. Políticas internas\n5. Reglamento de trabajo\n6. Seguridad y salud en el trabajo\n7. Beneficios\n8. Evaluación de inducción' },
+  'I04-VIDEO': { name: 'VIDEO_CORPORATIVO.mp4', content: 'VIDEO CORPORATIVO JN PUBLICIDAD\n\n[Este es un archivo de video corporativo]\n\nContenido:\n- Presentación de la empresa\n- Testimonios de colaboradores\n- Recorrido por las instalaciones\n- Proyectos destacados' },
+  'I04-MATERIAL': { name: 'MATERIAL_APOYO_INDUCCION.pdf', content: 'MATERIAL DE APOYO PARA INDUCCIÓN\n\n1. Presentación Power Point de inducción\n2. Guía del colaborador\n3. Manual de convivencia\n4. Formato de evaluación de inducción\n5. Lista de verificación del proceso' },
+  'I05': { name: 'MANUAL_FUNCIONES_CARGO.pdf', content: 'MANUAL DE FUNCIONES Y PERFIL DE CARGO\n\nCARGO: [NOMBRE DEL CARGO]\n\nMISIÓN DEL CARGO:\n[DESCRIPCIÓN]\n\nFUNCIONES:\n1. [Función 1]\n2. [Función 2]\n3. [Función 3]\n4. [Función 4]\n\nCOMPETENCIAS REQUERIDAS:\n- [Competencia 1]\n- [Competencia 2]\n- [Competencia 3]\n\nFORMACIÓN REQUERIDA:\n- [Formación académica]\n- [Experiencia]' },
+  'I06-EVAL': { name: 'EVALUACION_CONOCIMIENTO.pdf', content: 'EVALUACIÓN DE CONOCIMIENTO\n\nNOMBRE DEL EVALUADO: _________________________\nCARGO: _________________________\nFECHA: _________________________\n\n1. ¿Cuál es la misión de JN Publicidad?\n   [RESPUESTA]\n\n2. Mencione 3 valores de la empresa\n   [RESPUESTA]\n\n3. ¿Cuáles son las políticas de seguridad?\n   [RESPUESTA]\n\n4. ¿Cómo se manejan las quejas y reclamos?\n   [RESPUESTA]\n\n5. Describa el proceso de inducción\n   [RESPUESTA]' },
+  'I06-ENCUESTA': { name: 'ENCUESTA_SATISFACCION.pdf', content: 'ENCUESTA DE SATISFACCIÓN - PROCESO DE INDUCCIÓN\n\n1. ¿Cómo califica el proceso de inducción recibido?\n   ( ) Excelente ( ) Bueno ( ) Regular ( ) Malo\n\n2. ¿La información fue clara y completa?\n   ( ) Si ( ) Parcialmente ( ) No\n\n3. ¿El tiempo de inducción fue adecuado?\n   ( ) Si ( ) No ( ) Excesivo ( ) Insuficiente\n\n4. ¿Recomendaría el proceso de inducción a otros?\n   ( ) Si ( ) No\n\n5. Sugerencias de mejora:\n   _____________________________________' },
+  'I06-ASISTENCIA': { name: 'LISTA_ASISTENCIA_INDUCCION.pdf', content: 'LISTA DE ASISTENCIA - INDUCCIÓN\n\nFECHA: _________________________\nLUGAR: _________________________\n\nNOMBRE | CARGO | FIRMA\n-------|-------|-------\n[Colaborador 1] | [Cargo] | _______________\n[Colaborador 2] | [Cargo] | _______________\n[Colaborador 3] | [Cargo] | _______________\n[Colaborador 4] | [Cargo] | _______________\n[Colaborador 5] | [Cargo] | _______________' },
+  'I06-CRONO': { name: 'CRONOGRAMA_INDUCCION.pdf', content: 'CRONOGRAMA DE INDUCCIÓN\n\nDÍA 1:\n08:00 - 08:30 Bienvenida\n08:30 - 10:00 Presentación de la empresa\n10:00 - 10:30 Refrigerio\n10:30 - 12:00 Políticas y reglamento\n\nDÍA 2:\n08:00 - 09:00 Seguridad y Salud en el Trabajo\n09:00 - 10:00 Políticas de calidad\n10:00 - 10:30 Refrigerio\n10:30 - 12:00 Inducción al cargo específico\n\nDÍA 3:\n08:00 - 10:00 Evaluación de conocimientos\n10:00 - 10:30 Refrigerio\n10:30 - 12:00 Retroalimentación y cierre' },
+  'I06-PRESUP': { name: 'PRESUPUESTO_INDUCCION.pdf', content: 'PRESUPUESTO DEL PROCESO DE INDUCCIÓN\n\nCONCEPTO | VALOR\n---------|-------\nMaterial de apoyo | $ 500,000\nRefrigerios (3 días) | $ 450,000\nInstructores externos | $ 2,000,000\nMaterial audiovisual | $ 300,000\nCertificados | $ 200,000\nImprevistos (10%) | $ 345,000\n\nTOTAL | $ 3,795,000' },
+  'I06-INF': { name: 'INFORME_FINAL_INDUCCION.pdf', content: 'INFORME FINAL DEL PROCESO DE INDUCCIÓN\n\nPeriodo: [FECHA_INICIO] - [FECHA_FIN]\nColaboradores inducidos: [NÚMERO]\n\nRESULTADOS:\n\n1. Evaluación de conocimientos:\n   - Promedio: [NOTA]\n   - Aprobados: [NÚMERO]\n\n2. Encuesta de satisfacción:\n   - Excelente: [%]\n   - Bueno: [%]\n   - Regular: [%]\n   - Malo: [%]\n\n3. Asistencia:\n   - Participantes: [NÚMERO]\n   - Ausencias: [NÚMERO]\n\nRECOMENDACIONES:\n[LISTA DE RECOMENDACIONES]\n\n_________________________\nResponsable del proceso' }
+};
+
+// ============================================================
+// INICIALIZAR INDEXEDDB
+// ============================================================
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    request.onupgradeneeded = function(e) {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        const store = db.createObjectStore(STORE_NAME, { keyPath: 'code' });
+        store.createIndex('code', 'code', { unique: true });
+      }
+    };
+    request.onsuccess = function(e) { db = e.target.result; resolve(db); };
+    request.onerror = function(e) { reject(e.target.error); };
+  });
+}
+
+function saveFilesToDB(code, files) {
+  return new Promise((resolve, reject) => {
+    if (!db) { reject(new Error('Base de datos no inicializada')); return; }
+    const transaction = db.transaction([STORE_NAME], 'readwrite');
+    const store = transaction.objectStore(STORE_NAME);
+    const data = { code: code, files: files, updatedAt: new Date().toISOString() };
+    const request = store.put(data);
+    request.onsuccess = function() { resolve(); };
+    request.onerror = function(e) { reject(e.target.error); };
+  });
+}
+
+async function loadAllFiles() {
+  try {
+    await initDB();
+    const transaction = db.transaction([STORE_NAME], 'readonly');
+    const store = transaction.objectStore(STORE_NAME);
+    const request = store.getAll();
+    return new Promise((resolve) => {
+      request.onsuccess = function() {
+        const results = request.result || [];
+        results.forEach(item => {
+          if (item.files && item.files.length > 0) {
+            window.fileDatabase = window.fileDatabase || {};
+            window.fileDatabase[item.code] = item.files;
+            renderFileList(item.code);
+          }
+        });
+        // Cargar documentos precargados
+        Object.keys(PRECARGED_DOCUMENTS).forEach(code => {
+          if (!window.fileDatabase || !window.fileDatabase[code] || window.fileDatabase[code].length === 0) {
+            const doc = PRECARGED_DOCUMENTS[code];
+            // Usar UTF-8 para caracteres especiales
+            const encoder = new TextEncoder();
+            const encoded = encoder.encode(doc.content);
+            const blob = new Blob([encoded], { type: 'text/plain;charset=utf-8' });
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              if (!window.fileDatabase) window.fileDatabase = {};
+              window.fileDatabase[code] = [{
+                name: doc.name,
+                data: e.target.result,
+                type: 'text/plain;charset=utf-8',
+                size: encoded.length
+              }];
+              saveFilesToDB(code, window.fileDatabase[code]);
+              renderFileList(code);
+            };
+            reader.readAsDataURL(blob);
+          }
+        });
+        resolve();
+      };
+    });
+  } catch (error) { console.error('Error:', error); }
+}
+
+function renderFileList(code) {
+  const container = document.getElementById('files-' + code);
+  const statusLabel = document.getElementById('st-' + code);
+  if (!container) return;
+  const files = (window.fileDatabase && window.fileDatabase[code]) || [];
+  if (files.length === 0) {
+    container.innerHTML = '';
+    if (statusLabel) { statusLabel.textContent = 'Sin archivos'; statusLabel.className = 'file-status'; }
+    return;
+  }
+  if (statusLabel) {
+    statusLabel.textContent = files.length + ' archivo' + (files.length > 1 ? 's' : '');
+    statusLabel.className = 'file-status has-files';
+  }
+  let html = '';
+  files.forEach((file, index) => {
+    const icon = getFileIcon(file.name);
+    const displayName = file.name.length > 22 ? file.name.substring(0, 19) + '…' : file.name;
+    const sizeDisplay = file.size ? formatFileSize(file.size) : '';
+    html += `<div class="file-item"><span>${icon}</span><span class="fname" title="${file.name} (${sizeDisplay})">${displayName}</span><span class="fsize">${sizeDisplay}</span><div class="factions"><button class="view-btn" onclick="viewMultiFile('${code}', ${index})" title="Ver archivo">👁</button><button class="del-btn" onclick="deleteMultiFile('${code}', ${index})" title="Eliminar archivo">✕</button></div></div>`;
+  });
+  container.innerHTML = html;
+}
+
+function formatFileSize(bytes) {
+  if (!bytes || bytes === 0) return '0 B';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+  if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB';
+  return (bytes / 1073741824).toFixed(1) + ' GB';
+}
+
+function getFileIcon(filename) {
+  const name = filename.toLowerCase();
+  if (name.endsWith('.pdf')) return '📄';
+  if (name.endsWith('.doc') || name.endsWith('.docx')) return '📝';
+  if (name.endsWith('.xls') || name.endsWith('.xlsx')) return '📊';
+  if (name.match(/\.(png|jpg|jpeg|gif|bmp|webp)$/)) return '🖼️';
+  if (name.endsWith('.txt')) return '📃';
+  return '📎';
+}
+
+function openMultiFileUploader(code) {
+  activeUploadCode = code;
+  const input = document.getElementById('global-file-picker');
+  input.value = '';
+  input.click();
+}
+
+document.getElementById('global-file-picker').onchange = async function(e) {
+  const files = e.target.files;
+  if (!files || files.length === 0 || !activeUploadCode) { triggerToast('No se seleccionaron archivos'); return; }
+  const code = activeUploadCode;
+  if (!window.fileDatabase) window.fileDatabase = {};
+  if (!window.fileDatabase[code]) window.fileDatabase[code] = [];
+  let loaded = 0; const total = files.length; let errors = 0; let errorFiles = [];
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(e) { resolve(e.target.result); };
+        reader.onerror = function(e) { reject(e.target.error); };
+        reader.readAsDataURL(file);
+      });
+      window.fileDatabase[code].push({ name: file.name, data: dataUrl, type: file.type, size: file.size });
+      loaded++;
+    } catch (err) { errorFiles.push(file.name); errors++; loaded++; }
+  }
+  try {
+    await saveFilesToDB(code, window.fileDatabase[code]);
+    renderFileList(code);
+    let msg = errors === 0 ? '✅ Se cargaron ' + total + ' archivo' + (total > 1 ? 's' : '') + ' correctamente' : '⚠️ Se cargaron ' + (total - errors) + ' archivos. ' + errors + ' con error';
+    triggerToast(msg);
+  } catch (err) { triggerToastError('❌ Error al guardar los archivos.'); }
+  this.value = '';
+};
+
+async function deleteMultiFile(code, index) {
+  if (!window.fileDatabase || !window.fileDatabase[code]) return;
+  const files = window.fileDatabase[code];
+  if (index < 0 || index >= files.length) return;
+  const fileName = files[index].name;
+  files.splice(index, 1);
+  try {
+    if (files.length === 0) { delete window.fileDatabase[code]; await saveFilesToDB(code, []); } 
+    else { await saveFilesToDB(code, files); }
+    renderFileList(code);
+    triggerToast('🗑️ Archivo "' + fileName + '" eliminado');
+  } catch (e) { triggerToast('❌ Error al eliminar el archivo'); }
+}
+
+function viewMultiFile(code, index) {
+  if (!window.fileDatabase || !window.fileDatabase[code] || !window.fileDatabase[code][index]) {
+    triggerToast('Archivo no encontrado'); return;
+  }
+  const file = window.fileDatabase[code][index];
+  currentPreviewFile = { code, index };
+  document.getElementById('preview-title').textContent = file.name + ' (' + formatFileSize(file.size) + ')';
+  const body = document.getElementById('preview-body');
+  body.innerHTML = '';
+  const isImage = file.type && file.type.startsWith('image/');
+  const isPDF = file.type === 'application/pdf';
+  const isText = file.type && (file.type.includes('text/plain') || file.name.endsWith('.txt'));
+  
+  if (isImage) { body.innerHTML = `<img src="${file.data}" style="max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px;"/>`; }
+  else if (isPDF) { body.innerHTML = `<iframe src="${file.data}" style="width:100%;height:450px;border:none;"></iframe>`; }
+  else if (isText) {
+    try {
+      // Decodificar correctamente con UTF-8
+      const base64 = file.data.split(',')[1];
+      const binaryString = atob(base64);
+      const bytes = new Uint8Array(binaryString.length);
+      for (let i = 0; i < binaryString.length; i++) {
+        bytes[i] = binaryString.charCodeAt(i);
+      }
+      const textContent = new TextDecoder('utf-8').decode(bytes);
+      body.innerHTML = `<pre style="white-space:pre-wrap;font-family:var(--font-mono);font-size:13px;background:#f5f5f5;padding:1rem;border-radius:8px;max-height:400px;overflow:auto;">${textContent}</pre>`;
+    } catch(e) {
+      body.innerHTML = `<div style="text-align:center;padding:1.5rem;color:var(--text-secondary);"><div style="font-size:4rem;margin-bottom:1rem;">📄</div><p><strong>${file.name}</strong></p><p style="font-size:13px;margin-top:0.5rem;">📦 Tamaño: ${formatFileSize(file.size)}</p></div>`;
+    }
+  }
+  else {
+    const icon = getFileIcon(file.name);
+    body.innerHTML = `<div style="text-align:center;padding:1.5rem;color:var(--text-secondary);"><div style="font-size:4rem;margin-bottom:1rem;">${icon}</div><p><strong>${file.name}</strong></p><p style="font-size:13px;margin-top:0.5rem;">📦 Tamaño: ${formatFileSize(file.size)}</p><p style="font-size:13px;color:var(--text-muted);margin-top:1rem;">Haz clic en "Descargar archivo" para guardarlo en tu computadora.</p></div>`;
+  }
+  document.getElementById('modal-preview').classList.add('open');
+}
+
+function downloadCurrentFile() {
+  if (!currentPreviewFile) return;
+  const { code, index } = currentPreviewFile;
+  if (!window.fileDatabase || !window.fileDatabase[code] || !window.fileDatabase[code][index]) return;
+  const file = window.fileDatabase[code][index];
+  try {
+    const link = document.createElement('a');
+    link.href = file.data;
+    link.download = file.name;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    triggerToast('⬇️ Descargando ' + file.name);
+  } catch (e) { triggerToast('❌ Error al descargar el archivo'); }
+}
+
+function closePreview() { document.getElementById('modal-preview').classList.remove('open'); currentPreviewFile = null; }
+
+function switchProcess(processName) {
+  document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.process-group').forEach(g => g.style.display = 'none');
+  const selectedGroup = document.getElementById('process-' + processName);
+  if (selectedGroup) selectedGroup.style.display = 'block';
+  const activeTab = document.querySelector(`.nav-tab[onclick*="${processName}"]`);
+  if (activeTab) activeTab.classList.add('active');
+  if (processName === 'vincular') { showSection('vincular', 'inicio', 'mvv', document.querySelector('#process-vincular .sidebar-leaf')); } 
+  else { showSection('integrar', 'inicio', 'intro', document.querySelector('#process-integrar .sidebar-leaf')); }
+}
+
+function showSection(process, sub, section, element) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-leaf').forEach(l => l.classList.remove('active'));
+  const targetId = `panel-${process}-${sub}-${section}`;
+  const targetPanel = document.getElementById(targetId);
+  if (targetPanel) targetPanel.classList.add('active');
+  if (element) element.classList.add('active');
+}
+
+function openEditModal(type) {
+  activeTextType = type;
+  const textContainer = document.getElementById('txt-' + type);
+  document.getElementById('modal-editor-input').value = textContainer ? textContainer.innerText : '';
+  document.getElementById('modal-editor').classList.add('open');
+}
+function closeEditModal() { document.getElementById('modal-editor').classList.remove('open'); }
+function saveEditModal() {
+  const inputVal = document.getElementById('modal-editor-input').value;
+  const textContainer = document.getElementById('txt-' + activeTextType);
+  if (textContainer) textContainer.innerText = inputVal;
+  closeEditModal();
+  triggerToast('✅ Sección actualizada');
+}
+function triggerToast(message) {
+  const toast = document.getElementById('toast-notif');
+  document.getElementById('toast-text').textContent = message;
+  toast.className = 'toast show';
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => toast.classList.remove('show'), 5000);
+}
+function triggerToastError(message) {
+  const toast = document.getElementById('toast-notif');
+  document.getElementById('toast-text').textContent = message;
+  toast.className = 'toast show error';
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => toast.classList.remove('show'), 7000);
+}
+
+window.onload = function() {
+  console.log('🚀 Iniciando sistema con documentos precargados...');
+  window.fileDatabase = {};
+  loadAllFiles().catch(err => { console.error('Error al cargar archivos:', err); });
+};
+</script>
+</body>
+</html>
